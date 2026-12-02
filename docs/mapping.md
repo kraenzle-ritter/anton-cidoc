@@ -76,7 +76,7 @@ deferred — see [`fidelity.md`](fidelity.md).
 | `object_count` | `crm:P57_has_number_of_parts` (xsd:integer) | `rico:hasInstantiation` / `rico:recordResourceExtent` |
 | `extent_cm` | `crm:P43_has_dimension` → `crm:E54_Dimension` (unit cm, `crm:E58_Measurement_Unit`) | `rico:hasExtent` → `rico:Extent` |
 | `release_year` / protection period (`period_of_protection_id`) | `crm:P104_is_subject_to` → `crm:E30_Right` (embargo), period term via `crm:P2_has_type`, release year as `crm:P4_has_time-span` → `crm:E52_Time-Span` | `rico:isOrWasRegulatedBy` → `rico:Rule` (+ `rico:hasOrHadRuleType`), plus a plain-language `rico:conditionsOfAccess` literal |
-| `private` (bool) | access status via `crm:E30_Right` / export filter | export filter (RiC-O 1.1 has no access-rule class of its own; use `rico:Rule`) |
+| `private` (bool; persons too, `private_media` on media, internal note types) | publication view: row left out. Migration export (`--include-protected`, anton#894): `crm:P104_is_subject_to` → `<…/internal-rule>` `crm:E30_Right`, type `crm:P2_has_type` → `<term/access/internal>` | publication view: row left out. Migration export: `rico:isOrWasRegulatedBy` → `rico:Rule` with `rico:hasOrHadRuleType` → `<ruleType/access-internal>`; both profiles add `rico:conditionsOfAccess` «Internal in Anton: not published, for staff only» |
 | `status_of_description_id` | `crm:P2_has_type` → `crm:E55_Type` (editing status) | `rico:descriptionLevel` accompanying info |
 | `location_id` (physical location) | `crm:P55_has_current_location` → `crm:E53_Place` | `rico:hasOrHadPhysicalLocation` |
 | full text (`full_text`) | (not exported; internal) | — |
